@@ -378,6 +378,12 @@ pub struct Waypoint {
 
     /// ID of DGPS station used in differential correction, in the range [0, 1023].
     pub dgpsid: Option<u16>,
+
+    /// Course over ground (in degrees), in the range [0, 360] inclusive.
+    /// Only supported for GPX 1.0 trackpoints (`trkpt`); omitted when writing
+    /// unsupported GPX versions or waypoint tags.
+    #[cfg_attr(feature = "use-serde", serde(default))]
+    pub course: Option<f64>,
     // <extensions> extensionsType </extensions> [0..1] ?
 }
 

@@ -78,6 +78,13 @@ pub fn consume<R: Read>(context: &mut Context<R>, tagname: &'static str) -> GpxR
                         // Speed is from GPX 1.0
                         waypoint.speed = Some(string::consume(context, "speed", false)?.parse()?);
                     }
+                    "course" if context.version == GpxVersion::Gpx10 && tagname == "trkpt" => {
+                        let course = string::consume(context, "course", false)?.parse::<f64>()?;
+                        if !(0.0..=360.0).contains(&course) {
+                            return Err(GpxError::CourseOutOfBoundsError(course));
+                        }
+                        waypoint.course = Some(course);
+                    }
                     "time" => waypoint.time = Some(time::consume(context)?),
                     "name" => waypoint.name = Some(string::consume(context, "name", true)?),
                     "cmt" => waypoint.comment = Some(string::consume(context, "cmt", true)?),

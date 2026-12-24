@@ -47,6 +47,8 @@ pub enum GpxError {
     MetadataParsingError(),
     #[error("invalid `{0}`: must be between `{1}`. Actual value: `{2}`")]
     LonLatOutOfBoundsError(&'static str, &'static str, f64),
+    #[error("invalid `course`: must be between `[0.0, 360.0]`. Actual value: `{0}`")]
+    CourseOutOfBoundsError(f64),
     #[error("error trying to parse ISO8601 formatted date")]
     Iso8601Error(#[from] time::error::Parse),
     #[error("error trying to write ISO8601 formatted date")]

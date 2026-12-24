@@ -362,10 +362,18 @@ fn write_waypoint<W: Write>(
         writer,
     )?;
     write_value_if_exists("ele", &waypoint.elevation, writer)?;
+    write_time_if_exists(&waypoint.time, writer)?;
     if version == GpxVersion::Gpx10 {
+        if tagname == "trkpt" {
+            if let Some(course) = waypoint.course {
+                if !(0.0..=360.0).contains(&course) {
+                    return Err(GpxError::CourseOutOfBoundsError(course));
+                }
+                write_value_if_exists("course", &waypoint.course, writer)?;
+            }
+        }
         write_value_if_exists("speed", &waypoint.speed, writer)?;
     }
-    write_time_if_exists(&waypoint.time, writer)?;
     write_value_if_exists("geoidheight", &waypoint.geoidheight, writer)?;
     write_string_if_exists("name", &waypoint.name, writer)?;
     write_string_if_exists("cmt", &waypoint.comment, writer)?;
